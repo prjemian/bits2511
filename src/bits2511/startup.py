@@ -107,16 +107,19 @@ if iconfig.get("SPEC_DATA_FILES", {}).get("ENABLE", False):
 
 def running_in_queueserver() -> bool:
     """Replaces function in apsbits.utils.helper_functions."""
-    # apsbits #184
-    keys = """
-        QS_CONFIG_YML
-        _QSERVER_RE_WORKER_ACTIVE
-        _QSERVER_RUNNING_IPYTHON_KERNEL
-    """.split()
-    for key in keys:
-        if os.environ.get(key) is not None:
-            return True
-    return False
+    from bluesky_queueserver import is_re_worker_active
+
+    return is_re_worker_active()
+    # # apsbits #184
+    # keys = """
+    #     QS_CONFIG_YML
+    #     _QSERVER_RE_WORKER_ACTIVE
+    #     _QSERVER_RUNNING_IPYTHON_KERNEL
+    # """.split()
+    # for key in keys:
+    #     if os.environ.get(key) is not None:
+    #         return True
+    # return False
 
 
 # These imports must come after the above setup.
@@ -126,6 +129,7 @@ if running_in_queueserver():
     ### plan by plan.
     from apstools.plans import lineup2  # noqa: F401
     from bluesky.plans import *  # noqa: F403
+    from bits2511.plans.gp_device_setup import change_noisy_signal_parameters  # noqa: F401
 
     logger.info("Queueserver session")
 else:
@@ -135,6 +139,7 @@ else:
     from apstools.utils import *  # noqa: F403
     from bluesky import plan_stubs as bps  # noqa: F401
     from bluesky import plans as bp  # noqa: F401
+    from bits2511.plans.gp_device_setup import change_noisy_signal_parameters  # noqa: F401
 
     logger.info("Interactive session")
 

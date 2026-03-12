@@ -6,7 +6,10 @@ ICONFIG_VERSION: 2.0.1
 # Add additional configuration for use with your instrument.
 
 ### The short name for the databroker catalog.
-DATABROKER_CATALOG: developer-bs5_test-2024-12
+# DATABROKER_CATALOG: developer-bs5_test-2024-12
+DATABROKER_CATALOG: prjcat
+TILED_PROFILE_NAME: prjcat
+TILED_PATH_NAME: /prjcat
 
 ### RunEngine configuration
 RUN_ENGINE:

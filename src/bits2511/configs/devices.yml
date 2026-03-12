@@ -26,8 +26,8 @@ apstools.devices.ad_creator:
       - pva
       - hdf1:
           class: apstools.devices.AD_EpicsFileNameHDF5Plugin
-          read_path_template: "/path/to/bluesky/tmp/"
-          write_path_template: "/path/to/ioc/tmp/"
+          read_path_template: "/tmp/docker_ioc/iocad/tmp/"
+          write_path_template: "/tmp/"
       - roi1
       - stats1
 
