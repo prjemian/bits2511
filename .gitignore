@@ -173,7 +173,9 @@ qserver/existing_plans_and_devices.yaml
 *.dat
 *.hdf
 
-# Local Run Engine metadata dictionary
+# Local Bluesky content
 .re_md_dict.yml
 src/bits2511/qserver/existing_plans_and_devices.yaml
 .loglogin
+iocad
+AD_*.json
