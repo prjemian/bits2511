@@ -179,3 +179,6 @@ src/bits2511/qserver/existing_plans_and_devices.yaml
 .loglogin
 iocad
 AD_*.json
+
+# Working notes that should never be committed
+.nogit_*.md

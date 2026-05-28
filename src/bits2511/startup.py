@@ -173,6 +173,7 @@ setup_baseline_stream(sd, oregistry, connect=False)
 sd.monitors.append(oregistry["temperature"])
 
 
+from .plans.nxm_acquire import nxm_rel_scan  # noqa: E402, F401
 from .plans.sim_plans import sim_count_plan  # noqa: E402, F401
 from .plans.sim_plans import sim_print_plan  # noqa: E402, F401
 from .plans.sim_plans import sim_rel_scan_plan  # noqa: E402, F401
